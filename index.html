@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adit Sharma</title>
+<meta name="claude:search" content="Portfolio website of a mechanical engineering student. A clean white page with one orange accent. The top is a 3D robot arm that follows the pointer. Each project has an annotated CAD model, design sketches and a simulation to play with: a line-following RC car, five versions of a robot arm side by side, two robotic hands, a lander drop simulation, a running watch movement, an iris lamp and a drift cart, plus robotics, vehicle, watch and software projects with CAD images, then experience and contact.">
+<meta name="description" content="Adit Sharma, mechanical engineering at Rose-Hulman. Robots, vehicles, and the code that runs them.">
+<meta property="og:title" content="Adit Sharma">
+<meta property="og:description" content="Mechanical engineering at Rose-Hulman. Robots, vehicles, and the code that runs them.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<a class="skip" href="#projects">Skip to projects</a>
+
+<header class="hero">
+  <nav aria-label="Main">
+    <a href="#projects">Projects</a>
+    <a href="#software">Software</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+    <a data-github hidden>GitHub</a>
+  </nav>
+  <div class="stage" id="stage">
+    <img id="poster" src="assets/arm.webp" alt="CAD model of a white six-axis robot arm with orange brake knobs and a two-finger gripper, on a round base" width="1200" height="800">
+    <canvas id="arm" aria-hidden="true"></canvas>
+  </div>
+  <div class="intro">
+    <h1>Adit Sharma</h1>
+    <p>I'm a mechanical engineering student at Rose-Hulman. I work on physical AI and autonomous systems, mostly the mechanical and control side of robots.</p>
+  </div>
+  <form class="panel" id="panel" aria-label="Robot arm controls" hidden>
+    <p id="how">Move your pointer over the arm to steer it. Click to close the gripper.</p>
+    <button type="button" id="xray" aria-pressed="false">Show the drives</button>
+    <a href="#joints">Move each joint yourself</a>
+  </form>
+</header>
+
+<main>
+  <section class="index" id="projects">
+    <h2>Seven things I've designed</h2>
+    <p>Each one has a model you can look over and a simulation you can run. For the robots, I also say what's been tested and what the simulation leaves out. The sketches are drawn from the 3D models and show how the parts go together.</p>
+    <ul>
+      <li><a href="#robot-arm"><img src="assets/idea-v5.webp" width="506" height="1000" alt="" loading="lazy"><b>Robot arm</b><span>In CAD</span></a></li>
+      <li><a href="#rc-car"><img src="assets/idea-car3.webp" width="1000" height="404" alt="" loading="lazy"><b>RC drift car</b><span>Built</span></a></li>
+      <li><a href="#robot-hand"><img src="assets/idea-hand2.webp" width="676" height="1000" alt="" loading="lazy"><b>Robotic hand</b><span>In CAD</span></a></li>
+      <li><a href="#mini-lander"><img src="assets/idea-land2.webp" width="686" height="1000" alt="" loading="lazy"><b>Mini lander</b><span>In CAD</span></a></li>
+      <li><a href="#watch-movement"><img src="assets/idea-watch.webp" width="877" height="1000" alt="" loading="lazy"><b>Automatic watch</b><span>Designed</span></a></li>
+      <li><a href="#iris-lamp"><img src="assets/idea-lamp.webp" width="881" height="1000" alt="" loading="lazy"><b>Iris lamp</b><span>Built</span></a></li>
+      <li><a href="#drift-cart"><img src="assets/idea-cart2.webp" width="1000" height="487" alt="" loading="lazy"><b>Drift cart</b><span>In progress</span></a></li>
+    </ul>
+  </section>
+
+  <article class="project" id="robot-arm">
+    <div class="intro2">
+      <figure class="model">
+        <img src="assets/fig-arm.webp" alt="Six-axis robot arm with orange lock knobs" loading="lazy" style="left:20.83%;top:4.34%;width:61.11%">
+        <svg viewBox="0 0 720 660" aria-hidden="true"><path d="M150 261H172L218 157"/><circle cx="218" cy="157" r="4.5"/><path d="M150 411H172L381 265"/><circle cx="381" cy="265" r="4.5"/><path d="M570 261H548L484 199"/><circle cx="484" cy="199" r="4.5"/><path d="M570 571H548L442 604"/><circle cx="442" cy="604" r="4.5"/></svg>
+        <ul><li class="l" style="top:37.88%">The hand swaps off</li><li class="l" style="top:60.61%">Lock knob. Tighten it and the joint stays put</li><li class="r" style="top:37.88%">A cycloidal drive in every joint</li><li class="r" style="top:84.85%">Drivers, controller and a fan in the base</li></ul>
+      </figure>
+      <div class="text">
+        <h2>Robot arm you can place by hand</h2>
+        <p class="state">In CAD, five designs so far</p>
+        <p>It does two things: move on its own, and stay wherever you put it. Each joint is a stepper motor behind a cycloidal drive, with a hall sensor to find home and a brake you lock by hand.</p><p>My latest version cuts it from six axes to three: base, shoulder and elbow.</p>
+        <a class="go" href="#robot-arm-sim">Compare all five</a>
+      </div>
+    </div>
+    <div class="sheet robot-arm"><div class="scroll" tabindex="0" role="group" aria-label="Design sketch"><img src="assets/sheet-arm-small.webp" srcset="assets/sheet-arm-small.webp 2200w, assets/sheet-arm.webp 4400w" sizes="(max-width:820px) 920px, 92vw" width="4400" height="3780" alt="Ink and marker sketch of the arm beside one joint pulled apart: lock knob, brake disc, stepper motor, two cycloidal discs, ring pins, eccentric shaft, output flange and cover. Below, the claw pulled apart: two jaws, two racks, one gear, a servo, the split body and the tool mount" loading="lazy"></div></div>
+    <section class="versions" id="robot-arm-sim">
+    <h3>Compare all five designs</h3>
+    <p class="lead">All five are my CAD, shown at the same scale. Each slider moves that joint on every arm that has it. Try the two rolls and the wrist: the last arm stays still, because those are the joints I took out.</p>
+    <div id="joints">
+    <form class="ctl arms-ctl" id="arms-panel" aria-label="Controls for all five arms" hidden>
+      <fieldset><legend>All five arms</legend><label for="v-ba">Base<input id="v-ba" type="range" min="-120" max="120" value="0"></label><label for="v-sh">Shoulder<input id="v-sh" type="range" min="-45" max="60" value="0"></label><label for="v-el">Elbow<input id="v-el" type="range" min="-60" max="70" value="0"></label></fieldset>
+      <fieldset><legend>Six-axis arms only</legend><label for="v-fr">Forearm roll<input id="v-fr" type="range" min="-170" max="170" value="0"></label><label for="v-wr">Wrist<input id="v-wr" type="range" min="-80" max="80" value="0"></label><label for="v-hr">Hand roll<input id="v-hr" type="range" min="-170" max="170" value="0"></label></fieldset>
+      <div class="row"><button type="button" id="v-in" aria-pressed="false">See inside</button><button type="button" id="v-new" aria-pressed="false">Show what changed</button><p id="v-note" role="status"></p></div>
+    </form>
+    <div class="view" id="arms">
+      <img src="assets/arms.webp" alt="Five versions of the robot arm side by side, from a small servo-driven six-axis arm to the taller three-axis arm" loading="lazy">
+      <canvas aria-hidden="true"></canvas>
+    </div>
+    </div>
+    <ol id="v-list">
+      <li><button type="button" aria-pressed="false" data-v="0">Servo arm</button>
+        <div><p>6 axes, 510 mm from shoulder to fingertip.</p><p>Six bus servos turn the joints through printed gears, and a seventh works the gripper.</p><p class="new">This was the starting point.</p></div></li>
+      <li><button type="button" aria-pressed="false" data-v="1">Cycloidal arm</button>
+        <div><p>6 axes, 596 mm from shoulder to fingertip.</p><p>Brushless motors behind cycloidal drives, with an encoder on every joint and a hand that swaps off.</p><p class="new"><b>What changed:</b> New drives in every joint, and a new hand.</p></div></li>
+      <li><button type="button" aria-pressed="false" data-v="2">Stepper arm</button>
+        <div><p>6 axes, 631 mm from shoulder to fingertip.</p><p>Still cycloidal drives, but turned by stepper motors to bring the cost down.</p><p class="new"><b>What changed:</b> New motors and drivers. The base grew 34 mm taller to fit them.</p></div></li>
+      <li><button type="button" aria-pressed="false" data-v="3">Locking arm</button>
+        <div><p>6 axes, 631 mm from shoulder to fingertip.</p><p>Open-loop steppers, so hall sensors find home. A brake on every joint holds the arm where you put it. This is the one at the top of the page.</p><p class="new"><b>What changed:</b> Brakes with red lock knobs, home sensors, and a fan for the heat.</p></div></li>
+      <li><button type="button" aria-pressed="false" data-v="4">Three-axis arm</button>
+        <div><p>3 axes, 493 mm from shoulder to fingertip.</p><p>The latest design: the locking arm with the three wrist joints taken out.</p><p class="new"><b>What changed:</b> One straight forearm, with the hand bolted to the end.</p></div></li>
+    </ol>
+    <p class="fine">Drag to turn the arms. Pick a name to look closer. Each arm stops by itself before it would hit its own body. The servo arm also had two small revisions to its gear teeth.</p>
+  </section><div class="proof"><dl><div><dt>What's tested</dt><dd>Only in simulation so far. No version of the arm is built yet.</dd></div><div><dt>What the simulation is based on</dt><dd>Joint positions and axes measured from my CAD. The arm at the top of the page solves all six joint angles live, which is the same math a real controller needs. It also stops before the arm would hit itself.</dd></div><div><dt>What it leaves out</dt><dd>Motor torque, play in the gears and the load in the hand.</dd></div></dl></div>
+  </article>
+
+  <article class="project" id="rc-car">
+    <div class="intro2 flip">
+      <figure class="model">
+        <img src="assets/fig-car.webp" alt="RC car chassis seen from above" loading="lazy" style="left:23.61%;top:4.43%;width:52.78%">
+        <svg viewBox="0 0 720 660" aria-hidden="true"><path d="M150 101H172L289 92"/><circle cx="289" cy="92" r="4.5"/><path d="M150 431H172L301 434"/><circle cx="301" cy="434" r="4.5"/><path d="M570 201H548L316 219"/><circle cx="316" cy="219" r="4.5"/><path d="M570 481H548L358 509"/><circle cx="358" cy="509" r="4.5"/></svg>
+        <ul><li class="l" style="top:13.64%">Double wishbones at all four corners</li><li class="l" style="top:63.64%">Brushless motor</li><li class="r" style="top:28.79%">Servo, bellcranks and tie rods steer the front</li><li class="r" style="top:71.21%">Printed differential, with real bevel gears inside</li></ul>
+      </figure>
+      <div class="text">
+        <h2>RC drift car that follows a line</h2>
+        <p class="state">Built January to May 2026</p>
+        <p>A 1/10 scale car I designed, printed and programmed from scratch. It drives by remote, or it follows a painted line on a running track to pace a runner.</p><p>I started with belts, but they melted the plastic. It runs on 4:1 printed gears now.</p>
+        <a class="go" href="#rc-car-sim">Drive it</a>
+      </div>
+    </div>
+    <div class="sheet rc-car"><div class="scroll" tabindex="0" role="group" aria-label="Design sketch"><img src="assets/sheet-car-small.webp" srcset="assets/sheet-car-small.webp 2200w, assets/sheet-car.webp 4400w" sizes="(max-width:820px) 920px, 92vw" width="4400" height="2386" alt="Sketch of the RC car beside its differential pulled apart: side gears, case, ring gear, four bevel gears and driveshafts" loading="lazy"></div><dl><div><dt>Body</dt><dd>PLA, PETG and TPU</dd></div><div><dt>Brain</dt><dd>Arduino UNO R4 Minima</dd></div><div><dt>Team</dt><dd>Mostly me, with help from a few others</dd></div><div><dt>Next</dt><dd>Hall effect speed sensors and PID speed control</dd></div></dl></div>
+    <section class="live " id="rc-car-sim">
+      <div class="view" id="car"><img src="assets/fig-car.webp" alt="RC car on a track" loading="lazy"><canvas aria-hidden="true"></canvas></div>
+      <div class="over"><h3>Drive it</h3><p>Five sensors look at the ground, and a PID loop steers to keep the line in the middle. If they all lose the line, the car searches like my Arduino code does: it turns hard toward the side that saw it last and crawls until it finds it.</p><p>Try it: steer off the line, then press Follow the line.</p><div class="eyes" id="c-eyes" role="img" aria-label="The five line sensors. Brighter means more of the line is under that sensor."><i>-2</i><i>-1</i><i>0</i><i>+1</i><i>+2</i></div><p id="c-state" role="status"></p></div>
+      <form class="panel" id="car-panel" aria-label="RC car controls" hidden>
+      <label for="c-steer">Steering <output id="c-steer-o"></output><input id="c-steer" type="range" min="-24" max="24" step="1" value="0"></label>
+      <label for="c-speed">Speed<input id="c-speed" type="range" min="0" max="100" value="45"></label>
+      <p class="pair2">Left rear wheel <output id="c-l">100%</output><br>Right rear wheel <output id="c-r">100%</output></p>
+      <button type="button" id="c-auto" aria-pressed="true">Steer it yourself</button>
+      <button type="button" id="c-diff" aria-pressed="false">Look inside the diff</button>
+      <button type="button" id="c-hold" aria-pressed="false" hidden>Hold the left wheel</button>
+    </form>
+    </section><div class="proof"><dl><div><dt>What's tested</dt><dd>The real car, on a running track. In sunlight every sensor read about 820, line or no line. I added an LED in front of them, and the line dropped to about 70 while the track stayed near 830.</dd></div><div><dt>What the simulation is based on</dt><dd>A simplified version of the car's control loop: read five sensors, find the line, steer. The steering linkage moves the way it does in my CAD.</dd></div><div><dt>What it leaves out</dt><dd>Sensor noise. It leaves out tire slip too, but the soft TPU tires on the real car rarely slipped. The PID was tuned in simulation and is going onto the car next.</dd></div></dl></div>
+  </article>
+
+  <article class="project" id="robot-hand">
+    <div class="intro2">
+      <figure class="model">
+        <img src="assets/fig-hand.webp" alt="Back of the robotic hand" loading="lazy" style="left:21.75%;top:3.03%;width:64.84%">
+        <svg viewBox="0 0 720 660" aria-hidden="true"><path d="M150 121H172L358 123"/><circle cx="358" cy="123" r="4.5"/><path d="M150 441H172L322 478"/><circle cx="322" cy="478" r="4.5"/><path d="M570 571H548L509 544"/><circle cx="509" cy="544" r="4.5"/></svg>
+        <ul><li class="l" style="top:16.67%">A crossed link curls the fingertip</li><li class="l" style="top:65.15%">15 motors and gear trains under this cover</li><li class="r" style="top:84.85%">The thumb swings across the palm</li></ul>
+      </figure>
+      <div class="text">
+        <h2>Robotic hand at human scale</h2>
+        <p class="state">In CAD, two versions</p>
+        <p>Two answers to one question: how do you fit a hand's worth of motors into something the size of a hand?</p><p>The first puts all 15 actuators inside the hand, each with a 4 mm motor and a 288:1 gear train. The second moves 25 of them into the forearm and pulls the fingers with tendons, which gets it to 22 joints and slimmer fingers.</p>
+        <a class="go" href="#robot-hand-sim">Move the fingers</a>
+      </div>
+    </div>
+    <div class="sheet robot-hand"><div class="scroll" tabindex="0" role="group" aria-label="Design sketch"><img src="assets/sheet-hand-small.webp" srcset="assets/sheet-hand-small.webp 2200w, assets/sheet-hand.webp 4400w" sizes="(max-width:820px) 920px, 92vw" width="4400" height="3688" alt="Sketch of the hand, one finger pulled apart, the tendon hand with its forearm cover off, and one tendon motor pulled apart: motor, gearbox, planet gears, screw, nut and frame" loading="lazy"></div></div>
+    <section class="live " id="robot-hand-sim">
+      <div class="view" id="hand"><img src="assets/fig-hand.webp" alt="Robotic hand" loading="lazy"><canvas aria-hidden="true"></canvas></div><div class="view" id="tendon" hidden><img src="assets/fig-tendon.webp" alt="Tendon-driven hand" loading="lazy"><canvas aria-hidden="true"></canvas></div><div class="view" id="drive" hidden><img src="assets/fig-ta.webp" alt="One tendon motor pulled apart" loading="lazy"><canvas aria-hidden="true"></canvas></div>
+      <div class="over"><h3>Move the fingers</h3><p>Pick a pose, or close the hand yourself. Every joint turns about the pin it has in the CAD.</p></div>
+      <form class="panel" id="hand-panel" aria-label="Robotic hand controls" hidden>
+      <p id="h-about"></p>
+      <div class="row" id="h-poses" role="group" aria-label="Hand poses"></div>
+      <label for="h-curl" id="h-close">Close the hand<input id="h-curl" type="range" min="0" max="100" value="0"></label>
+      <div id="h-drive" hidden><label for="h-pull">Pull the tendon <output id="h-pull-o"></output><input id="h-pull" type="range" min="0" max="8" step="0.1" value="0"></label><label for="h-apart">Take it apart<input id="h-apart" type="range" min="0" max="100" value="100"></label></div>
+      <div class="row" role="group" aria-label="Which hand"><button type="button" id="h-v1" aria-pressed="true">Motors in the hand</button><button type="button" id="h-v2" aria-pressed="false">Motors in the forearm</button><button type="button" id="h-v3" aria-pressed="false">Inside one motor</button><button type="button" id="h-cover" aria-pressed="false">Take the back off</button></div>
+    </form>
+    </section><div class="proof"><dl><div><dt>What's tested</dt><dd>The tendon version passed an interference check in SOLIDWORKS, in one pose. Neither hand is built yet.</dd></div><div><dt>What the simulation is based on</dt><dd>The joint and linkage positions in my CAD. On the first hand, the fingertip angle is solved from the length of its link, so it curls the way the real part would. The tendon motor turns at its real gear ratio.</dd></div><div><dt>What it leaves out</dt><dd>Motors, forces and grip. The fingers move to set angles, and there is no control code yet.</dd></div></dl></div>
+  </article>
+
+  <article class="project" id="mini-lander">
+    <div class="intro2 flip">
+      <figure class="model">
+        <img src="assets/fig-land.webp" alt="Rocket-shaped lander with an orange nose on four legs" loading="lazy" style="left:34.57%;top:3.03%;width:30.85%">
+        <svg viewBox="0 0 720 660" aria-hidden="true"><path d="M150 161H172L339 198"/><circle cx="339" cy="198" r="4.5"/><path d="M150 531H172L345 553"/><circle cx="345" cy="553" r="4.5"/><path d="M570 311H548L342 255"/><circle cx="342" cy="255" r="4.5"/><path d="M570 511H548L444 547"/><circle cx="444" cy="547" r="4.5"/></svg>
+        <ul><li class="l" style="top:22.73%">Side jets flip it upright</li><li class="l" style="top:78.79%">Main nozzles slow the fall</li><li class="r" style="top:45.45%">One CO<sub>2</sub> cartridge feeds everything</li><li class="r" style="top:75.76%">Four legs</li></ul>
+      </figure>
+      <div class="text">
+        <h2>Miniature lander that catches itself</h2>
+        <p class="state">Version 0.1 in CAD, not flown</p>
+        <p>It never takes off. You drop it by hand, even nose down, and it has to flip upright and land using only bursts of cold CO<sub>2</sub>.</p><p>The biggest open problem is weight. The target is 150 g and the design is heading for about 195 g.</p>
+        <a class="go" href="#mini-lander-sim">Drop it</a>
+      </div>
+    </div>
+    <div class="sheet mini-lander"><div class="scroll" tabindex="0" role="group" aria-label="Design sketch"><img src="assets/sheet-land-small.webp" srcset="assets/sheet-land-small.webp 2200w, assets/sheet-land.webp 4400w" sizes="(max-width:820px) 920px, 92vw" width="4400" height="2440" alt="Sketch of the lander beside an exploded view: legs, nozzles, flight computer, battery, CO2 cartridge, valves, regulator, manifold and nose cone" loading="lazy"></div><dl><div><dt>Thrust</dt><dd>2.5 N</dd></div><div><dt>Target weight</dt><dd>150 g</dd></div><div><dt>Today's estimate</dt><dd>195 g</dd></div><div><dt>Drop height</dt><dd>0.8 to 3 m</dd></div></dl></div>
+    <section class="live " id="mini-lander-sim">
+      <div class="view" id="lander"><img src="assets/fig-land.webp" alt="Lander on a pad" loading="lazy"><canvas aria-hidden="true"></canvas></div>
+      <div class="over"><h3>Drop it</h3><p>Set the angle and the height, then let go. This is a simple simulation using the thrust and gas numbers from my design log, not flight data.</p></div>
+      <form class="panel" id="lander-panel" aria-label="Lander controls" hidden>
+      <p id="d-note" role="status"></p>
+      <label for="d-tilt">Let go <output id="d-tilt-o"></output><input id="d-tilt" type="range" min="0" max="180" step="1" value="180"></label>
+      <label for="d-high">From <output id="d-high-o"></output><input id="d-high" type="range" min="0.8" max="3" step="0.1" value="3"></label>
+      <div class="gas">Gas left <output id="d-gas-o"></output><i><b id="d-gas"></b></i></div>
+      <button type="button" id="d-go" class="main">Drop it</button>
+      <div class="row"><button type="button" id="d-heavy" aria-pressed="false">Try today's estimate (195 g)</button><button type="button" id="d-xray" aria-pressed="false">See inside</button></div>
+    </form>
+    </section><div class="proof"><dl><div><dt>What's tested</dt><dd>Only in simulation. At 150 g it lands nose-down drops from 1.2 m and up. At today's 195 g most of them fail, so weight is the next thing to fix.</dd></div><div><dt>What the simulation is based on</dt><dd>My design log: 2.5 N of thrust, the gas in one cartridge, the force of the side jets and 50 ms to notice the drop.</dd></div><div><dt>What it leaves out</dt><dd>It only tips one way, and it always knows its exact height, speed and angle. A real one has to work those out from its sensors.</dd></div></dl></div>
+  </article>
+
+  <article class="project" id="watch-movement">
+    <div class="intro2">
+      <figure class="model">
+        <img src="assets/fig-watch.webp" alt="Steel watch with a black dial, orange seconds hand and black strap" loading="lazy" style="left:20.83%;top:5.84%;width:58.33%">
+        <svg viewBox="0 0 720 660" aria-hidden="true"><path d="M150 131H172L366 382"/><circle cx="366" cy="382" r="4.5"/><path d="M150 441H172L155 461"/><circle cx="155" cy="461" r="4.5"/><path d="M570 261H548L561 407"/><circle cx="561" cy="407" r="4.5"/><path d="M570 511H548L261 415"/><circle cx="261" cy="415" r="4.5"/></svg>
+        <ul><li class="l" style="top:18.18%">Hours, minutes and seconds from the center</li><li class="l" style="top:65.15%">41 mm case, 12 mm thick</li><li class="r" style="top:37.88%">Push the crown in to set the time</li><li class="r" style="top:75.76%">The movement runs right behind the dial</li></ul>
+      </figure>
+      <div class="text">
+        <h2>Automatic watch, movement included</h2>
+        <p class="state">Designed, not made yet</p>
+        <p>I wanted to know how a mechanical watch works, so I'm designing one from the mainspring up instead of dropping in a bought movement. It winds itself from the motion of your wrist.</p><p>A version five times larger comes first, 3D printed, to prove the gear train turns before anything gets cut in brass. The movement here is my CAD. The case, dial and strap are drawn from the sizes in my spec.</p>
+        <a class="go" href="#watch-movement-sim">Run it</a>
+      </div>
+    </div>
+    <div class="sheet watch-movement"><div class="scroll" tabindex="0" role="group" aria-label="Design sketch"><img src="assets/sheet-watch-small.webp" srcset="assets/sheet-watch-small.webp 2200w, assets/sheet-watch.webp 4400w" sizes="(max-width:820px) 920px, 92vw" width="4400" height="4177" alt="Sketch of the finished watch, its movement pulled apart, and the case pulled apart: hands, case, dial, movement, winding rotor and back" loading="lazy"></div><dl><div><dt>Parts in the assembly</dt><dd>102</dd></div><div><dt>Case diameter</dt><dd>41 mm</dd></div><div><dt>Beats per hour, by design</dt><dd>18,000</dd></div></dl></div>
+    <section class="live " id="watch-movement-sim">
+      <div class="view" id="watch"><img src="assets/fig-watch.webp" alt="Watch running" loading="lazy"><canvas aria-hidden="true"></canvas></div>
+      <div class="over"><h3>Run it</h3><p>It starts at the time on your clock. Look inside to see the gears that drive the hands, slow it down to watch the escapement let go one tooth at a time, or speed it up.</p></div>
+      <form class="panel" id="watch-panel" aria-label="Watch controls" hidden>
+        <label for="w-pace">Speed <output id="w-pace-o"></output><input id="w-pace" type="range" min="0" max="4" step="1" value="2"></label>
+        <button type="button" id="w-open" aria-pressed="false">Look inside</button>
+        <button type="button" id="w-bridge" aria-pressed="false" hidden>Hide the bridges</button>
+      </form>
+    </section>
+  </article>
+
+  <article class="project" id="iris-lamp">
+    <div class="intro2 flip">
+      <figure class="model">
+        <img src="assets/fig-lamp.webp" alt="Desk lamp with an iris in its head" loading="lazy" style="left:22.92%;top:24.04%;width:65.97%">
+        <svg viewBox="0 0 720 660" aria-hidden="true"><path d="M150 101H172L469 173"/><circle cx="469" cy="173" r="4.5"/><path d="M150 411H172L195 401"/><circle cx="195" cy="401" r="4.5"/><path d="M570 531H548L579 325"/><circle cx="579" cy="325" r="4.5"/></svg>
+        <ul><li class="l" style="top:13.64%">Folds at four joints</li><li class="l" style="top:60.61%">Clamps to a desk</li><li class="r" style="top:78.79%">Twelve sliding leaves</li></ul>
+      </figure>
+      <div class="text">
+        <h2>A desk lamp you dim with an iris</h2>
+        <p class="state">Printed in 2025 for a school project</p>
+        <p>Twelve leaves close over the light like a camera shutter. Each one slides along its own slot, and turning the ring drives all twelve at once.</p>
+        <a class="go" href="#iris-lamp-sim">Dim it</a>
+      </div>
+    </div>
+    <div class="sheet iris-lamp"><div class="scroll" tabindex="0" role="group" aria-label="Design sketch"><img src="assets/sheet-lamp-small.webp" srcset="assets/sheet-lamp-small.webp 2200w, assets/sheet-lamp.webp 4400w" sizes="(max-width:820px) 920px, 92vw" width="4400" height="2300" alt="Sketch of the lamp beside its head and iris leaves pulled apart" loading="lazy"></div></div>
+    <section class="live " id="iris-lamp-sim">
+      <div class="view" id="lamp"><img src="assets/fig-lamp.webp" alt="Lamp clamped to a desk, lighting a sheet of paper" loading="lazy"><canvas aria-hidden="true"></canvas></div>
+      <div class="over"><h3>Dim it</h3><p>Close the iris and the circle of light on the desk shrinks. Both are sized from the real gap between the leaves. They never quite meet, so a little light always gets through.</p></div>
+      <form class="panel" id="lamp-panel" aria-label="Lamp controls" hidden>
+      <label for="l-open">Iris <output id="l-open-o"></output><input id="l-open" type="range" min="0" max="100" value="60"></label>
+      <button type="button" id="l-up" aria-pressed="false">Look up into the iris</button>
+    </form>
+    </section>
+  </article>
+
+  <article class="project" id="drift-cart">
+    <div class="intro2">
+      <figure class="model">
+        <img src="assets/fig-cart.webp" alt="Drift cart with a bucket seat, steering wheel and orange drift bar" loading="lazy" style="left:13.89%;top:24.50%;width:75.00%">
+        <svg viewBox="0 0 720 660" aria-hidden="true"><path d="M150 71H172L309 184"/><circle cx="309" cy="184" r="4.5"/><path d="M150 481H172L293 449"/><circle cx="293" cy="449" r="4.5"/><path d="M570 71H548L504 248"/><circle cx="504" cy="248" r="4.5"/><path d="M570 511H548L621 410"/><circle cx="621" cy="410" r="4.5"/></svg>
+        <ul><li class="l" style="top:9.09%">Steering turns the driven wheel</li><li class="l" style="top:71.21%">Hub motor in the front wheel</li><li class="r" style="top:9.09%">Bucket seat on the inner rails</li><li class="r" style="top:75.76%">Casters swing out on the drift bar</li></ul>
+      </figure>
+      <div class="text">
+        <h2>Drift carts for five to eight friends</h2>
+        <p class="state">Frame design in progress</p>
+        <p>The front wheel drives and steers. The rear casters sit on a bar with a lever: leave it down and the tail stays straight, pull it up and the back slides out.</p><p>This is the fifth revision of the frame, with weld drawings and a cut list. It has to carry a 250 lb rider at up to 5 mph. The frame and drift bar are my CAD. The seat, wheels, steering and battery are drawn to scale to show the finished cart, and could still change.</p>
+        <a class="go" href="#drift-cart-sim">Slide it</a>
+      </div>
+    </div>
+    <div class="sheet drift-cart"><div class="scroll" tabindex="0" role="group" aria-label="Design sketch"><img src="assets/sheet-cart-small.webp" srcset="assets/sheet-cart-small.webp 2200w, assets/sheet-cart.webp 4400w" sizes="(max-width:820px) 920px, 92vw" width="4400" height="3070" alt="Sketch of the drift cart pulled apart: seat, steering and front wheel, frame, battery, foot rests and drift bar, with a side view" loading="lazy"></div></div>
+    <section class="live " id="drift-cart-sim">
+      <div class="view" id="cart"><img src="assets/fig-cart.webp" alt="Drift cart" loading="lazy"><canvas aria-hidden="true"></canvas></div>
+      <div class="over"><h3>Slide it</h3><p>Steer, then pull the lever. The physics is simplified.</p></div>
+      <form class="panel" id="cart-panel" aria-label="Drift cart controls" hidden>
+      <label for="k-steer">Steering <output id="k-steer-o"></output><input id="k-steer" type="range" min="-90" max="90" step="1" value="20"></label>
+      <label for="k-lever">Drift lever <output id="k-lever-o"></output><input id="k-lever" type="range" min="0" max="100" step="1" value="0"></label>
+      <p class="pair2">Slide angle <output id="k-slip"></output></p>
+      <button type="button" id="k-auto" aria-pressed="true">Let me drive</button>
+    </form>
+    </section>
+  </article>
+
+  <p class="how">I set the requirements and make the design calls. For a lot of the CAD here I use Claude to script SOLIDWORKS and Creo, which lets me try more versions before I commit to one.</p>
+
+  <section class="software" id="software">
+    <h2>Software</h2>
+    <p class="lead">Three of these run right here on the page. I set what each one has to do, test it and decide what stays. I use Claude to write a lot of the code.</p>
+  </section>
+
+  <article class="soft" id="hand-tracker">
+    <section class="live" id="track-sim">
+      <div class="view" id="track"><img src="assets/fig-tendon.webp" alt="Tendon-driven robotic hand copying a tracked hand" loading="lazy"><canvas aria-hidden="true"></canvas></div>
+      <div class="over"><h3>Hand tracker</h3><p>My Python app turns a webcam into a mouse. It finds 21 points on your hand, moves the pointer with your fingertip and holds the click while you pinch.</p><p>Turn on your camera to try it on this page. My robotic hand copies yours while you do.</p><p class="kit">Python, MediaPipe, OpenCV</p></div>
+      <div class="tray" id="t-tray"><canvas id="t-cam" width="480" height="360" role="img" aria-label="Tracked hand with 21 points joined up"></canvas>
+        <div id="t-keys" aria-hidden="true"><i data-k="move">Move</i><i data-k="click">Click</i><i data-k="drag">Drag</i><i data-k="scroll">Scroll</i></div><button type="button" id="t-stop">Stop the camera</button></div>
+      <div class="panel" id="track-panel"><button type="button" id="t-go" class="main" aria-pressed="false">Use my camera</button><button type="button" id="t-try" hidden>Move the robot arm with your hand</button><p id="t-say" role="status">This is a recorded hand. Turn on your camera to use yours.</p></div>
+    </section>
+  </article>
+
+  <article class="soft" id="solver">
+    <div class="wrap">
+      <div class="head"><h3>Paigh, a solver that shows its work</h3><p>Paigh is a personal assistant that runs on my own computers with local models. Language models make arithmetic mistakes, so mine isn't allowed to do any. It sets up the equations, then this solver does the algebra, carries the units and writes it out the way I do in my notebook.</p><p>The equations below are already set up. Everything after that is my real Python code, running in your browser.</p><p class="kit">Python, Ollama, SymPy, pint, SQLite, Obsidian</p></div>
+      <div class="row" id="s-list" role="group" aria-label="Problems"></div>
+      <div class="bench">
+        <form id="s-form"><h4 id="s-title"></h4><p id="s-text"></p><div id="s-in"></div>
+          <details><summary>Change the equations</summary><label>Equations, one per line<textarea id="s-eq" rows="2" spellcheck="false"></textarea></label><label>Solve for<input id="s-un" spellcheck="false" autocomplete="off"></label></details>
+          <button type="submit" id="s-go" class="go">Solve</button><p id="s-state" role="status"></p></form>
+        <div id="s-sheet" tabindex="0" role="region" aria-label="Worked solution" aria-live="polite"></div>
+      </div>
+      <p class="fine">Try typing a wrong unit, like a force in meters. It refuses instead of guessing.</p>
+    </div>
+  </article>
+
+  <article class="soft" id="quantbot">
+    <div class="wrap">
+      <div class="head"><h3>quantbot, checked against luck</h3><p>A stock strategy backtester and paper trader. No real money. A single good result means very little, so this page also runs each strategy on 500 made-up markets to show how much of it is luck.</p><p class="kit">Python, pandas, NumPy</p></div>
+      <div class="filters"><div class="row" id="q-strat" role="group" aria-label="Strategy"><button type="button" data-s="momentum" aria-pressed="true">Momentum</button><button type="button" data-s="sma" aria-pressed="false">Moving averages</button><button type="button" data-s="meanrev" aria-pressed="false">Buy the dip</button></div>
+        <div class="row" id="q-market" role="group" aria-label="Kind of market"><button type="button" data-m="random" aria-pressed="true">Random market</button><button type="button" data-m="trend" aria-pressed="false">Market with a hidden pattern</button></div></div>
+      <div class="plot"><div class="cap"><h4>One made-up stock, five years</h4><button type="button" id="q-new">Try another</button></div><p id="q-rule"></p>
+        <div class="chart"><svg id="q-chart" viewBox="0 0 900 380" role="img"></svg><div id="q-tip" hidden></div></div>
+        <p class="fine">What $1 grows to, after trading costs. Grey bands are days the strategy sat in cash.</p>
+        <div class="scroll"><table><thead><tr><th></th><th scope="col">Return</th><th scope="col">Worst drop</th><th scope="col">Trades</th><th scope="col">Time in market</th></tr></thead><tbody id="q-rows"></tbody></table></div></div>
+      <div class="plot"><h4 id="q-win">500 made-up markets</h4><p id="q-why"></p><div class="chart"><svg id="q-many" viewBox="0 0 900 190" role="img" aria-labelledby="q-win"></svg></div>
+        <p class="fine">Each bar counts markets by how far the strategy finished ahead of or behind just holding, in percentage points. All of this data is simulated. It isn't financial advice.</p></div>
+    </div>
+  </article>
+
+  <section class="software more"><div class="grid">
+      <article><h3>Robot arm control</h3><p>The arm at the top solves all six joint angles for wherever you point, and checks its own shape so it never hits itself.</p><a class="more-link" href="#joints">Try the joints</a></article>
+      <article><h3>RC car steering</h3><p>Five sensors find the line and a PID loop steers to it. If the car loses the line, it searches for it.</p><a class="more-link" href="#rc-car-sim">Drive it</a></article>
+      <article><h3>Rocky</h3><p>A desktop companion based on the alien from <cite>Project Hail Mary</cite>. You hold to talk, it talks back, and if you ignore it for a few minutes it starts checking on you. Runs fully offline on a Mac Mini.</p><p class="kit">Python, Ollama, faster-whisper, pywebview</p></article>
+  </div></section>
+
+  <section class="exp" id="experience">
+    <h2>Experience</h2>
+    <ul>
+      <li><h3>Rose Aerial Systems, payload team</h3><p class="when">September 2026 to now</p><p>Working on the controlled-release system for the 2027 Student Unmanned Aerial Systems competition. It has to deliver oddly shaped cargo from a fixed amount of space.</p></li>
+      <li><h3>E-NABLE prosthetics, Saratoga chapter</h3><p class="when">August 2024 to May 2026</p><p>Designed and fabricated 14 prosthetic arms for people in Uganda and South Africa.</p></li>
+      <li><h3>Machinist's hammer, Rose-Hulman machine shop</h3><p class="when">2026</p><p>Made the whole thing from raw stock on a mill, a lathe and the bench.</p></li>
+      <li><h3>VEX Robotics, CAD lead and officer</h3><p class="when">August 2022 to June 2025</p><p>Led CAD for the Saratoga High School team's robots and taught CAD sessions to more than 200 students, elementary through high school.</p></li>
+      <li><h3>British Swim School, instructor and lifeguard</h3><p class="when">December 2023 to August 2026</p><p>Taught swimming and water safety to kids from 6 months to 14 years old.</p></li>
+      <li><h3>Boys Team Charity Saratoga, vice president</h3><p class="when">August 2022 to June 2026</p><p>Repaired bikes, built playhouses for the community and ran the local library outlet.</p></li>
+    </ul>
+    <dl class="tools">
+      <div><dt>In the shop</dt><dd>Machining, welding, 3D printing, laser cutting, soldering, woodworking</dd></div>
+      <div><dt>On the screen</dt><dd>SOLIDWORKS, Creo, Fusion 360, Onshape, SimScale, Ansys, Blender</dd></div>
+      <div><dt>In the code</dt><dd>Python, C++, Java, JavaScript, Arduino, Raspberry Pi</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer id="contact">
+  <h2>Want to build something?</h2>
+  <p>I'm in Terre Haute, Indiana, class of 2030.</p>
+  <p class="mail"><a href="mailto:sharma11@rose-hulman.edu">sharma11@rose-hulman.edu</a></p>
+  <p><a data-github hidden>See my code on GitHub</a></p>
+</footer>
+<script>
+{
+  // On username.github.io the GitHub links fill themselves in.
+  const u = location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i);
+  if (u) document.querySelectorAll('[data-github]').forEach(a => { a.href = 'https://github.com/' + u[1]; a.hidden = false; });
+}
+</script>
+<script type="module" src="arm.js"></script>
+<script type="module" src="models.js"></script>
+<script type="module" src="models2.js"></script>
+<script type="module" src="versions.js"></script>
+<script type="module" src="track.js"></script>
+<script type="module" src="solve.js"></script>
+<script type="module" src="quant.js"></script>
+</body>
+</html>

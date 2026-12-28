@@ -1,0 +1,10 @@
+{
+"pint": "pint-0.26.2-py3-none-any.whl",
+"platformdirs": "platformdirs-4.16.0-py3-none-any.whl",
+"flexparser": "flexparser-0.4-py3-none-any.whl",
+"flexcache": "flexcache-0.3-py3-none-any.whl",
+"mpmath": "mpmath-1.4.1-py3-none-any.whl",
+"typing_extensions": "typing_extensions-4.16.0-py3-none-any.whl",
+"sympy": "sympy-1.14.0-py3-none-any.whl",
+"numpy": "numpy-2.6.0-cp314-cp314-pyemscripten_2026_0_wasm32.whl"
+}

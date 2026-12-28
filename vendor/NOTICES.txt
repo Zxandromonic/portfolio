@@ -1,0 +1,13 @@
+Other people's work used on this site
+
+three.js                 MIT               THREE-LICENSE.txt        https://github.com/mrdoob/three.js
+MediaPipe Hands 0.4      Apache 2.0        APACHE-2.0.txt           https://github.com/google-ai-edge/mediapipe
+Recorded hand motion     Apache 2.0        APACHE-2.0.txt           https://github.com/tensorflow/tfjs-models (landmarks tracked from its hand pose test clip)
+KaTeX                    MIT               katex/LICENSE.txt        https://github.com/KaTeX/KaTeX
+Pyodide 314.0.8          MPL 2.0           MPL-2.0.txt              https://github.com/pyodide/pyodide (source code)
+Python                   PSF License 2                              https://docs.python.org/3/license.html
+NumPy, SymPy, mpmath, pint, flexcache, flexparser   BSD 3-Clause    license text is inside each .whl file
+platformdirs             MIT                                        license text is inside the .whl file
+typing_extensions        PSF License 2                              license text is inside the .whl file
+
+The .whl files for NumPy and SymPy were repacked without their tests and other unused parts to make them smaller. The code that remains is unchanged.
